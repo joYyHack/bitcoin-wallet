@@ -184,7 +184,7 @@ class CLI # rubocop:disable Metrics/ClassLength
   # Prompt user to send a transaction:
   #  - Ask for destination address (validates format)
   #  - Ask for amount in BTC (converts to satoshis)
-  #  - Build, sign, and broadcast via TransactionHandler
+  #  - Build, sign, and broadcast via TxHandler
   #  - Show success or error message
   def send(wallet) # rubocop:disable Metrics/AbcSize,Metrics/MethodLength
     to_address = @prompt.ask('Enter destination address (press Esc to exit):') do |q|
@@ -207,7 +207,7 @@ class CLI # rubocop:disable Metrics/ClassLength
 
     begin
       @loading_spinner.auto_spin
-      handler = TransactionHandler.new(wallet)
+      handler = TxHandler.new(wallet)
       txid = handler.send(to_address, sats(amount))
       @loading_spinner.stop
 

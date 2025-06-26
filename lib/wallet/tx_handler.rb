@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 ##
-# TransactionHandler
+# TxHandler
 #
 # Builds, signs, and broadcasts Bitcoin transactions
-class TransactionHandler
+class TxHandler
   include Mempool
   include Utils
 

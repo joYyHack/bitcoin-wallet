@@ -15,7 +15,7 @@ require_relative '../lib/cli'
 require_relative '../lib/utils/utils'
 require_relative '../lib/api/mempool'
 require_relative '../lib/wallet/wallet'
-require_relative '../lib/wallet/transaction_handler'
+require_relative '../lib/wallet/tx_handler'
 require_relative '../lib/wallet/wallet_manager'
 
 CLI.new.start
