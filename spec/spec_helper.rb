@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'bitcoin'
 
 Bitcoin.chain_params = :signet

@@ -69,7 +69,7 @@ RSpec.describe WalletManager do # rubocop:disable Metrics/BlockLength
     end
   end
 
-  describe '#restore' do
+  describe '#restore' do # rubocop:disable Metrics/BlockLength
     let(:name1) { 'charlie' }
     let(:mk1)   { Bitcoin::Wallet::MasterKey.generate }
     let(:words) { mk1.mnemonic }
@@ -114,8 +114,8 @@ RSpec.describe WalletManager do # rubocop:disable Metrics/BlockLength
 
     it 'returns existing wallets sorted by name' do
       # create two wallets
-      a = manager.create('zeta')
-      b = manager.create('alpha')
+      manager.create('zeta')
+      manager.create('alpha')
       all = manager.fetch_all
       expect(all.map(&:name)).to eq(%w[alpha zeta])
     end

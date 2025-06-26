@@ -32,7 +32,12 @@ class TxHandler
     fee = estimate_fee(unsigned)
     change = @wallet.balance - amount_sats - fee
 
-    warn "\nBalance: #{btc(@wallet.balance)} BTC Send: #{amount_sats} sats Estimated fee: #{fee} sats Total: #{btc(amount_sats + fee)} BTC"
+    warn <<~MSG
+      \nBalance: #{btc(@wallet.balance)}
+      BTC Send: #{amount_sats} sats
+      Estimated fee: #{fee} sats
+      Total: #{btc(amount_sats + fee)} BTC
+    MSG
 
     raise TxErrors::TxInsufficientBalance, 'Insufficient funds' if change.negative?
 
