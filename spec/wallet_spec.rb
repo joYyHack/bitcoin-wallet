@@ -71,7 +71,7 @@ RSpec.describe WalletManager do # rubocop:disable Metrics/BlockLength
 
   describe '#restore' do # rubocop:disable Metrics/BlockLength
     let(:name1) { 'charlie' }
-    let(:mk1)   { Bitcoin::Wallet::MasterKey.generate }
+    let(:mk1) { Bitcoin::Wallet::MasterKey.generate }
     let(:words) { mk1.mnemonic }
 
     before do
