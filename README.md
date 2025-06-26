@@ -73,3 +73,9 @@ See [`.env.example`](.env.example) for defaults.
 ```bash
 bundle exec rspec
 ```
+
+## Mini Demo
+
+https://github.com/user-attachments/assets/e18b4cfe-7f31-4252-bd46-497bd73c58a9
+
+
