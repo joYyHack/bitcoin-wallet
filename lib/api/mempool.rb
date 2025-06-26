@@ -9,8 +9,11 @@ Dotenv.load
 #
 # Mempool module provides methods for interacting with the mempool API.
 module Mempool
-  BASE_URL    = "https://mempool.space/#{ENV['DEFAULT_NETWORK']}/api"
-  TX_BASE_URL = "https://mempool.space/#{ENV['DEFAULT_NETWORK']}/tx"
+  network_raw = ENV['DEFAULT_NETWORK'].to_s.strip
+  DEFAULT_NETWORK = network_raw.empty? ? :signet : network_raw
+
+  BASE_URL = "https://mempool.space/#{DEFAULT_NETWORK}/api"
+  TX_BASE_URL = "https://mempool.space/#{DEFAULT_NETWORK}/tx"
 
   HTTP_ERRORS = [HTTParty::Error, SocketError, Net::OpenTimeout].freeze
 

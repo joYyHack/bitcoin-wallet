@@ -22,6 +22,12 @@ class CLI # rubocop:disable Metrics/ClassLength
   include Mempool
   include Utils
 
+  name_raw = ENV['WALLET_NAME'].to_s.strip
+  WALLET_NAME = name_raw.empty? ? 'btc_wallet' : name_raw
+
+  network_raw = ENV['DEFAULT_NETWORK'].to_s.strip
+  DEFAULT_NETWORK = network_raw.empty? ? :signet : network_raw
+
   ##
   # Initialize the CLI environment:
   #  - Set up colors, font, spinner, and prompt
@@ -32,7 +38,7 @@ class CLI # rubocop:disable Metrics/ClassLength
     @font = TTY::Font.new('3d')
     @loading_spinner = TTY::Spinner.new('Loading...:spinner', format: :bouncing_ball, hide_cursor: false, clear: true)
     @prompt = TTY::Prompt.new(quiet: true)
-    @title = @pastel.white("#{@font.write(ENV['WALLET_NAME'])}\n")
+    @title = @pastel.white("#{@font.write(WALLET_NAME.gsub(/\s+/, '_'))}\n")
 
     # Pressing ESC at any prompt returns to the login menu
     @prompt.on(:keyescape) do
@@ -47,7 +53,7 @@ class CLI # rubocop:disable Metrics/ClassLength
     clear_screen_and_print_title
 
     @loading_spinner.auto_spin
-    @wallet_manager = WalletManager.new(network: ENV['DEFAULT_NETWORK'])
+    @wallet_manager = WalletManager.new(network: DEFAULT_NETWORK)
     @loading_spinner.stop
 
     login
