@@ -27,8 +27,8 @@ RSpec.describe TxHandler do # rubocop:disable Metrics/BlockLength
   subject(:handler) { described_class.new(wallet) }
 
   describe '#send' do
-    let(:to_address)   { 'tb1q8rgvt72gmypgzdu8wnenmvn06vlqdz6x4d3mvs' }
-    let(:amount_sats)  { 400 }
+    let(:to_address) { 'tb1q8rgvt72gmypgzdu8wnenmvn06vlqdz6x4d3mvs' }
+    let(:amount_sats) { 400 }
 
     context 'when funds are insufficient' do
       before do
@@ -45,7 +45,7 @@ RSpec.describe TxHandler do # rubocop:disable Metrics/BlockLength
   end
 
   describe '#build_unsigned_tx' do
-    let(:to_address)  { 'tb1qptyptqygca80tk642yrp2va9xfffpm73c6xd2t' }
+    let(:to_address) { 'tb1qptyptqygca80tk642yrp2va9xfffpm73c6xd2t' }
     let(:amount_sats) { 200 }
 
     before do

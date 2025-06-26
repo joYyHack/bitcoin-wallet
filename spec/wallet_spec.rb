@@ -7,7 +7,6 @@ require_relative '../lib/api/mempool'
 require_relative '../lib/wallet/wallet_manager'
 require_relative '../lib/wallet/wallet'
 require_relative '../lib/errors/wallet_errors'
-# ensure Bitcoin::Wallet is loaded
 
 RSpec.describe WalletManager do # rubocop:disable Metrics/BlockLength
   let(:tmpdir) { Dir.mktmpdir }
@@ -71,7 +70,7 @@ RSpec.describe WalletManager do # rubocop:disable Metrics/BlockLength
 
   describe '#restore' do # rubocop:disable Metrics/BlockLength
     let(:name1) { 'charlie' }
-    let(:mk1)   { Bitcoin::Wallet::MasterKey.generate }
+    let(:mk1) { Bitcoin::Wallet::MasterKey.generate }
     let(:words) { mk1.mnemonic }
 
     before do
