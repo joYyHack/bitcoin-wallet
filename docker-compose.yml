@@ -1,0 +1,11 @@
+services:
+  bitcoin-wallet:
+    build: .
+    working_dir: /app
+    volumes:
+      - .:/app
+    env_file:
+      - .env
+    command: ["ruby", "./bin/main.rb"]
+    stdin_open: true 
+    tty: true 
